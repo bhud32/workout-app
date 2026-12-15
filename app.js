@@ -187,7 +187,7 @@ function updateDock() {
 }
 function tick() {
   if (dockMode !== dockCurrent()) renderDock(); else updateDock();
-  updateSessHead(); mobTick();
+  updateSessHead(); mobTick(); if (location.hash.indexOf('#/posrun/') === 0) posTick();
 }
 setInterval(tick, 250);
 $('#dock').addEventListener('click', (e) => {
@@ -480,7 +480,7 @@ function viewToday() {
     h += '<div class="card"><div class="row sp"><h3>' + (isToday ? 'Today: ' : 'Next: ' + fmtDate(nxt.date) + ' \u00B7 ') + 'Week ' + nxt.week + ' Day ' + nxt.day + '</h3><span class="badge">' + R.target + ' min</span></div><div class="small mut">' + esc(P.DAYS[nxt.day].name) + ' \u00B7 ' + R.steps.length + ' steps</div><details style="margin:8px 0"><summary class="small">Preview exercises</summary>' + exPreview(R) + '</details><button class="pri block" data-go="start" data-w="' + nxt.week + '" data-d="' + nxt.day + '">' + (active && active.week === nxt.week && active.day === nxt.day ? 'Resume workout' : 'Start workout') + '</button></div>'; }
   else if (di.week > 12 || di.idx >= 0) h += '<div class="card">No upcoming scheduled sessions.</div>';
   const lastMob = St.live('mobility').sort((a, b) => (a.date < b.date ? 1 : -1))[0]; const nextRoutine = lastMob && lastMob.routine === 'A' ? 'B' : 'A';
-  h += '<div class="card"><div class="row sp"><h3>10-min mobility</h3><span class="badge ' + (mobCount(7) >= 5 ? 'g' : '') + '">' + mobCount(7) + ' / 5-7 this week</span></div><div class="small mut">Suggested today: Mobility ' + nextRoutine + (todaySched ? ' \u00B7 on lift days it works as your warm-up' : '') + '</div><div class="grid2" style="margin-top:8px"><a class="btn pri" href="#/mob/' + nextRoutine + '">Start ' + nextRoutine + '</a><a class="btn" href="#/mob/' + (nextRoutine === 'A' ? 'B' : 'A') + '">Start ' + (nextRoutine === 'A' ? 'B' : 'A') + '</a></div></div>';
+  h += '<div class="card"><div class="row sp"><h3>10-min mobility</h3><span class="badge ' + (mobCount(7) >= 5 ? 'g' : '') + '">' + mobCount(7) + ' / 5-7 this week</span></div><div class="small mut">Suggested today: Mobility ' + nextRoutine + (todaySched ? ' \u00B7 on lift days it works as your warm-up' : '') + '</div><div class="grid2" style="margin-top:8px"><a class="btn pri" href="#/mob/' + nextRoutine + '">Start ' + nextRoutine + '</a><a class="btn" href="#/mob/' + (nextRoutine === 'A' ? 'B' : 'A') + '">Start ' + (nextRoutine === 'A' ? 'B' : 'A') + '</a></div><a class="btn block" style="margin-top:8px" href="#/posture">' + (postureToday().length ? '\u2713 ' : '') + 'Living Room Posture (Full / Short)</a></div>';
   h += condCardHTML(di, todaySched);
   const wkStart = di.idx >= 0 && di.week <= 12 ? ymd(new Date(parseYmd(S.startDate).getTime() + (di.week - 1) * 7 * 864e5)) : null;
   if (wkStart && !St.live('bodycomp').some((b) => b.date >= wkStart)) h += '<div class="card"><h3>Weekly weigh-in</h3><div class="small mut">Same morning each week, after the bathroom, before food/water.</div><a class="btn block" style="margin-top:8px" href="#/body">Log body comp</a></div>';
@@ -506,8 +506,9 @@ let mob = null;
 function viewMobility() {
   $('#title').textContent = 'Mobility'; const recent = St.live('mobility').sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 8);
   let h = '<div class="card"><div class="small mut">Aim for 5-7 sessions a week. Alternate A and B.</div><div class="row" style="margin-top:6px"><span class="badge ' + (mobCount(7) >= 5 ? 'g' : '') + '">' + mobCount(7) + ' in the last 7 days</span></div></div>';
+  const pToday = postureToday(); h += '<div class="card pos-entry" style="border-color:var(--acc)"><div class="row sp"><h3>Living Room Posture</h3>' + (pToday.length ? '<span class="badge g">\u2713 Done today \u00B7 ' + pToday.map((m) => esc(m.routine.replace(/^Posture /, ''))).join(', ') + '</span>' : '<span class="badge">Full 18-20 min \u00B7 Short ~8 min</span>') + '</div><div class="small mut">Guided and timed: peanut ball, yoga wheel, hips, and posture strength.</div><a class="btn pri block" style="margin-top:8px" href="#/posture">Open posture routine</a></div>';
   ['A', 'B'].forEach((k) => { const r = P.MOBILITY[k]; h += '<div class="card"><h3>' + esc(r.name) + '</h3><table class="t">' + r.steps.map((s, i) => '<tr><td>' + (i + 1) + '</td><td>' + esc(s.n) + '<div class="small mut">' + esc(s.dose) + '</div></td><td class="small mut">' + mmss(s.s) + '</td></tr>').join('') + '</table><a class="btn pri block" style="margin-top:8px" href="#/mob/' + k + '">\u25B6 Start step-through (10 min)</a></div>'; });
-  if (recent.length) h += '<div class="card"><h3>Recent</h3>' + recent.map((m) => '<div class="row sp small"><span>' + fmtDate(m.date) + ' \u00B7 Mobility ' + m.routine + ' \u00B7 ' + m.minutes + ' min</span><button class="sm bad" data-delmob="' + m.id + '">\u00D7</button></div>').join('') + '</div>';
+  if (recent.length) h += '<div class="card"><h3>Recent</h3>' + recent.map((m) => '<div class="row sp small"><span>' + fmtDate(m.date) + ' \u00B7 ' + esc(postureLabel(m)) + ' \u00B7 ' + m.minutes + ' min</span><button class="sm bad" data-delmob="' + m.id + '">\u00D7</button></div>').join('') + '</div>';
   view.innerHTML = h;
 }
 function viewMobRun(k) {
@@ -538,6 +539,162 @@ view.addEventListener('click', (e) => {
     if (a === 'pause') { if (mob.paused) { mob.endAt = Date.now() + mob.rem * 1000; mob.paused = false; } else { mob.rem = (mob.endAt - Date.now()) / 1000; mob.paused = true; } $('#mob-pause').textContent = mob.paused ? 'Resume' : 'Pause'; }
     else if (a === 'next') mobGo(mob.i + 1); else if (a === 'back') mobGo(mob.i - 1); else if (a === 'quit') { mob = null; unwake(); location.hash = '#/mobility'; } return; }
   const d = e.target.closest('[data-delmob]'); if (d && confirm('Delete this mobility entry?')) { St.remove('mobility', d.dataset.delmob); viewMobility(); }
+});
+
+
+// ---------- LIVING ROOM POSTURE (Dec 14 2026) ----------
+const POSTURE = {
+  full: { label: 'Full', mins: '18-20 min', steps: [
+    { sec: 'Release', n: 'Peanut ball on the upper back', t: 'timer', s: 120, dose: '2 min', cue: 'Ball under your shoulder blades, hands behind your head. Lean back 5 times, then move it up an inch. Finish with 30 seconds of small nods at the base of your skull. Stay off your lower back and neck bones.' },
+    { sec: 'Release', n: 'Yoga wheel upper-back extension', t: 'timer', s: 180, dose: '3 min', cue: 'Drape your upper back over the wheel. Do 3-4 spots, 5 breaths each, then 5 breaths with your arms overhead. Keep your chin slightly tucked and stay off your lower back.' },
+    { sec: 'Mobility', n: 'Cat-cow', t: 'reps', reps: 8, dose: '8 slow reps', cue: 'On hands and knees, round up, then sag and lift your chest. Move one segment at a time.' },
+    { sec: 'Mobility', n: 'Thread the needle', t: 'holdreps', reps: 6, hold: 3, sides: true, dose: '6 reps per side, 3 s hold', cue: 'Slide your arm under your body, then sweep it up toward the ceiling. Follow your hand with your eyes.' },
+    { sec: 'Mobility', n: 'Couch stretch', t: 'timer', s: 75, sides: true, dose: '75 s per side', cue: 'Knee at the couch, shin up the front of it. Squeeze your glute and tuck your pelvis before leaning forward.' },
+    { sec: 'Mobility', n: '90/90 hips', t: 'reps', reps: 6, unit: 'switches each way', dose: '6 switches each way, 3 breaths per lean', cue: 'Sit tall and hinge over your front shin, then swing both knees to the other side.' },
+    { sec: 'Strength and posture', n: 'Glute bridge', t: 'holdreps', reps: 12, hold: 2, sets: 2, rest: 30, dose: '2 x 12, 2 s squeeze at the top', cue: 'Lie on your back, feet flat. Drive through your heels, squeeze your glutes at the top for 2 seconds, and lower slowly.' },
+    { sec: 'Strength and posture', n: 'Superman Ys', t: 'holdreps', reps: 10, hold: 3, sets: 2, rest: 30, dose: '2 x 10, 3 s hold', cue: 'Arms in a Y with thumbs up. Squeeze your shoulder blades down and back, lift a few inches, and keep your eyes on the floor.' },
+    { sec: 'Strength and posture', n: 'Reverse snow angels', t: 'reps', reps: 10, sets: 2, rest: 30, dose: '2 x 10', cue: 'Face down with your arms hovering. Sweep slowly from your hips to overhead and back without touching the floor.' },
+    { sec: 'Strength and posture', n: 'Wall slides', t: 'reps', reps: 10, sets: 2, rest: 30, dose: '2 x 10', cue: 'Back, head, and arms against the wall in a goalpost shape. Slide up and down without your lower back arching off the wall.' },
+    { sec: 'Strength and posture', n: 'Chin nods', t: 'holdreps', reps: 10, hold: 7, dose: '10 reps, 5-10 s hold', cue: 'On your back, gently tuck your chin into a double chin and hold.' },
+  ] },
+  short: { label: 'Short', mins: '~8 min', steps: [
+    { sec: 'Release', n: 'Yoga wheel upper-back extension', t: 'timer', s: 120, dose: '2 min', cue: 'Drape your upper back over the wheel. Do 3-4 spots, 5 breaths each, then 5 breaths with your arms overhead. Keep your chin slightly tucked and stay off your lower back.' },
+    { sec: 'Mobility', n: 'Couch stretch', t: 'timer', s: 60, sides: true, dose: '60 s per side', cue: 'Knee at the couch, shin up the front of it. Squeeze your glute and tuck your pelvis before leaning forward.' },
+    { sec: 'Strength and posture', n: 'Superman Ys', t: 'holdreps', reps: 8, hold: 3, sets: 2, rest: 30, dose: '2 x 8, 3 s hold', cue: 'Arms in a Y with thumbs up. Squeeze your shoulder blades down and back, lift a few inches, and keep your eyes on the floor.' },
+    { sec: 'Strength and posture', n: 'Chin nods', t: 'holdreps', reps: 10, hold: 7, dose: '10 reps, 7 s hold', cue: 'On your back, gently tuck your chin into a double chin and hold.' },
+  ] },
+};
+const POSTURE_NOTE = 'Do the Full routine 3-4 evenings a week and the Short one on the other days. On lift days, the release and mobility parts alone are fine if you are tired.';
+const isPosture = (m) => /^Posture/.test(m.routine || '');
+function postureLabel(m) { return isPosture(m) ? m.routine.replace(/^Posture /, 'Living Room Posture \u00B7 ') : 'Mobility ' + m.routine; }
+function postureToday() { return St.live('mobility').filter((m) => isPosture(m) && m.date === todayStr()); }
+function buildPostureSeq(mode) {
+  const steps = POSTURE[mode].steps, seq = []; const SIDES = ['Left side', 'Right side'];
+  steps.forEach((st, si) => {
+    const sets = st.sets || 1, sides = st.sides ? 2 : 1;
+    for (let set = 1; set <= sets; set++) {
+      for (let sd = 1; sd <= sides; sd++) {
+        const base = { si, set, sets, side: st.sides ? SIDES[sd - 1] : '' };
+        if (st.t === 'timer') seq.push(Object.assign({ kind: 'timer', s: st.s }, base));
+        else if (st.t === 'reps') seq.push(Object.assign({ kind: 'reps', reps: st.reps }, base));
+        else for (let rep = 1; rep <= st.reps; rep++) seq.push(Object.assign({ kind: 'hold', s: st.hold, rep, reps: st.reps }, base));
+        if (sd < sides) seq.push({ kind: 'trans', s: 5, si, set, sets, side: SIDES[sd], nextSide: SIDES[sd] });
+      }
+      if (set < sets) seq.push({ kind: 'rest', s: st.rest || 30, si, set, sets, side: '' });
+    }
+  });
+  return seq;
+}
+let pos = null;
+function viewPosture() {
+  $('#title').textContent = 'Living Room Posture';
+  const today = postureToday(); const recent = St.live('mobility').filter(isPosture).sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 6);
+  let h = '<div class="card"><h3>Living Room Posture</h3><div class="small mut">' + esc(POSTURE_NOTE) + '</div>' +
+    (today.length ? '<div class="row" style="margin-top:8px"><span class="badge g">\u2713 Done today \u00B7 ' + today.map((m) => esc(m.routine.replace(/^Posture /, ''))).join(', ') + '</span></div>' : '') + '</div>';
+  if (pos && !pos.fin) h += '<div class="card" style="border-color:var(--info)"><h3>' + esc(POSTURE[pos.mode].label) + ' routine in progress</h3><a class="btn pri block" style="margin-top:6px" href="#/posrun/' + pos.mode + '">Resume</a></div>';
+  ['full', 'short'].forEach((mode) => { const r = POSTURE[mode];
+    h += '<div class="card" data-posmode="' + mode + '"><div class="row sp"><h3>' + r.label + '</h3><span class="badge i">' + r.mins + '</span></div><a class="btn pri block pos-start" style="margin:4px 0 8px" href="#/posrun/' + mode + '">\u25B6 Start ' + r.label + ' (' + r.mins + ')</a><table class="t">' +
+      r.steps.map((s, i) => '<tr><td>' + (i + 1) + '</td><td>' + esc(s.n) + '<div class="small mut">' + esc(s.sec) + ' \u00B7 ' + esc(s.dose) + '</div></td></tr>').join('') +
+      '</table></div>'; });
+  if (recent.length) h += '<div class="card"><h3>Recent posture sessions</h3>' + recent.map((m) => '<div class="row sp small"><span>' + fmtDate(m.date) + ' \u00B7 ' + esc(m.routine.replace(/^Posture /, '')) + ' \u00B7 ' + m.minutes + ' min</span><button class="sm bad" data-delpos="' + m.id + '">\u00D7</button></div>').join('') + '</div>';
+  h += '<a class="btn block" href="#/mobility">\u2039 Back to Mobility</a>';
+  view.innerHTML = h;
+}
+function posStart(mode) {
+  pos = { mode, seq: buildPostureSeq(mode), i: 0, paused: false, endAt: 0, rem: 0, started: Date.now(), fin: false, lastTick: -1, logged: 0 };
+  posEnter(0); audio(); wake();
+}
+function posEnter(i) { const p = pos.seq[i]; pos.i = i; pos.paused = false; pos.lastTick = -1; if (p.s) { pos.endAt = Date.now() + p.s * 1000; pos.rem = p.s; } }
+function viewPosRun(mode) {
+  $('#title').textContent = 'Posture \u00B7 ' + POSTURE[mode].label;
+  if (!pos || pos.mode !== mode || (pos.fin && pos.left)) posStart(mode);
+  renderPos();
+}
+function posStepOf(i) { return POSTURE[pos.mode].steps[pos.seq[i].si]; }
+function posMeta(p, st) {
+  const bits = [];
+  if (p.sets > 1) bits.push('Set ' + p.set + ' of ' + p.sets);
+  if (p.side && p.kind !== 'trans') bits.push(p.side);
+  if (p.kind === 'hold') bits.push('Rep ' + p.rep + ' of ' + p.reps + ' \u00B7 ' + st.hold + ' s hold');
+  if (p.kind === 'reps') bits.push(p.reps + ' ' + (st.unit || 'reps'));
+  if (p.kind === 'timer') bits.push(st.dose && !st.sides ? st.dose : mmss(st.s) + ' hold');
+  return bits.join(' \u00B7 ');
+}
+function posNextLabel() { const nx = pos.seq[pos.i + 1]; if (!nx) return 'finish'; const st = posStepOf(pos.i + 1);
+  if (nx.kind === 'trans') return 'Switch to ' + nx.nextSide + ' (' + st.n + ')';
+  if (nx.kind === 'rest') return 'Rest ' + nx.s + ' s, then ' + st.n + ' set ' + (nx.set + 1);
+  return st.n + (nx.side ? ' \u00B7 ' + nx.side : '') + (nx.set && nx.sets > 1 ? ' \u00B7 set ' + nx.set : '') + (nx.kind === 'hold' && nx.rep > 1 ? ' \u00B7 rep ' + nx.rep : ''); }
+function renderPos() {
+  if (!pos) return;
+  if (pos.fin) { view.innerHTML = '<div class="card"><h2>Living Room Posture \u00B7 ' + esc(POSTURE[pos.mode].label) + ' complete \u2713</h2><div class="small mut">Logged for today (' + pos.logged + ' min).</div><a class="btn pri block" style="margin-top:10px" href="#/posture">Done</a><a class="btn block" style="margin-top:8px" href="#/today">Back to Today</a></div>'; unwake(); return; }
+  const steps = POSTURE[pos.mode].steps, p = pos.seq[pos.i], st = posStepOf(pos.i);
+  const grp = pos.seq.map((q, k) => (q.si === p.si ? k : -1)).filter((k) => k >= 0); const pct = Math.round(((p.si + grp.indexOf(pos.i) / grp.length) / steps.length) * 100);
+  let mid = '';
+  if (p.kind === 'reps') mid = '<div class="pos-reps" id="pos-reps">' + p.reps + '<span>' + esc(st.unit || 'reps') + '</span></div><button class="pri block pos-done" data-pos="done">\u2713 Done' + (p.sets > 1 ? ' \u00B7 set ' + p.set : '') + '</button>';
+  else mid = '<div class="pos-kind' + (p.kind === 'rest' ? ' rest' : p.kind === 'trans' ? ' trans' : '') + '" id="pos-kind"></div><div class="pos-time" id="pos-t"></div><div class="bar"><i id="pos-bar" style="width:0"></i></div>';
+  const name = p.kind === 'rest' ? 'Rest' : p.kind === 'trans' ? 'Switch sides' : st.n;
+  const cue = p.kind === 'rest' ? 'Breathe and get ready for set ' + (p.set + 1) + ' of ' + st.n + '.' : p.kind === 'trans' ? 'Move to your ' + p.nextSide.toLowerCase() + '.' : st.cue;
+  view.innerHTML = '<div class="card pos-card"><div class="row sp small mut"><span>Step ' + (p.si + 1) + ' of ' + steps.length + ' \u00B7 ' + esc(st.sec) + '</span><span>' + pct + '%</span></div>' +
+    '<div class="segs" id="pos-segs">' + steps.map((_, k) => '<i class="' + (k < p.si ? 'done' : k === p.si ? 'cur' : '') + '"></i>').join('') + '</div>' +
+    '<div class="big-step">' + esc(name) + '</div><div class="pos-meta" id="pos-meta">' + esc(p.kind === 'rest' ? 'After set ' + p.set + ' of ' + p.sets : p.kind === 'trans' ? st.n : posMeta(p, st)) + '</div>' +
+    '<div class="pos-cue">' + esc(cue) + '</div>' + mid +
+    '<div class="grid2" style="margin-top:14px"><button data-pos="back">\u23EE Back</button><button data-pos="pause" id="pos-pause">' + (pos.paused ? '\u25B6 Resume' : '\u23F8 Pause') + '</button><button data-pos="next">Next \u23ED</button><button data-pos="skip">Skip step \u23E9</button></div>' +
+    '<button class="block bad" style="margin-top:10px" data-pos="quit">Quit</button></div>' +
+    '<div class="card small mut">Up next: ' + esc(posNextLabel()) + '</div>';
+  posTick();
+}
+function posGo(i, quiet) {
+  if (i >= pos.seq.length) { posFinish(); return; }
+  const prevSi = pos.seq[pos.i].si; posEnter(Math.max(0, i));
+  if (!quiet) { const p = pos.seq[pos.i]; if (p.si !== prevSi) { beep(880, 2); vib([200, 100, 200]); } else if (p.kind === 'hold' && p.rep > 1) beep(760, 1, 0.1); else { beep(880, 1); vib(120); } }
+  renderPos();
+}
+function posBack() {
+  const cur = pos.seq[pos.i]; let j = pos.i - 1;
+  if (j < 0) { posEnter(0); renderPos(); return; }
+  // from the first phase of a step, go to the start of the previous step; otherwise to the start of the current step/set/side group
+  const sameGroup = (a, b) => a.si === b.si && a.set === b.set && a.side === b.side && a.kind !== 'rest' && a.kind !== 'trans';
+  if (cur.kind === 'hold' && cur.rep > 1) { while (j > 0 && pos.seq[j].kind === 'hold' && pos.seq[j].rep > 1) j--; }
+  else if (sameGroup(cur, pos.seq[j]) ) { while (j > 0 && sameGroup(cur, pos.seq[j - 1])) j--; }
+  else if (cur.si !== pos.seq[j].si || cur.kind === 'rest' || cur.kind === 'trans') { const tsi = pos.seq[j].si; while (j > 0 && pos.seq[j - 1].si === tsi) j--; }
+  posEnter(j); renderPos();
+}
+function posSkipStep() { const si = pos.seq[pos.i].si; let j = pos.i; while (j < pos.seq.length && pos.seq[j].si === si) j++; posGo(j); }
+function posFinish() {
+  const mins = Math.max(1, Math.round((Date.now() - pos.started) / 60000));
+  const rec = St.add('mobility', { type: 'mobility', date: todayStr(), routine: 'Posture ' + POSTURE[pos.mode].label, minutes: mins, stepsDone: POSTURE[pos.mode].steps.length });
+  beep(988, 3); vib([300, 100, 300]); pos.fin = true; pos.logged = mins; window.__posRec = rec.id; renderPos();
+}
+function posTick() {
+  if (!pos || pos.fin || !pos.seq) return; const p = pos.seq[pos.i];
+  if (p.kind === 'reps') { const b = $('#pos-pause'); if (b) b.disabled = true; return; }
+  if (!$('#pos-t')) return;
+  const pb = $('#pos-pause'); if (pb) pb.disabled = false;
+  const rem = pos.paused ? pos.rem : (pos.endAt - Date.now()) / 1000;
+  if (!pos.paused && rem <= 0) {
+    // catch up through timed phases that expired while the app was in the background
+    let over = -rem, j = pos.i + 1;
+    while (j < pos.seq.length && pos.seq[j].kind !== 'reps' && over >= pos.seq[j].s) { over -= pos.seq[j].s; j++; }
+    if (j >= pos.seq.length) { posFinish(); return; }
+    posGo(j);
+    if (pos && !pos.fin && pos.seq[pos.i].kind !== 'reps') { pos.endAt = Date.now() + (pos.seq[pos.i].s - over) * 1000; }
+    return;
+  }
+  $('#pos-t').textContent = p.kind === 'hold' || p.s < 60 ? String(Math.ceil(rem)) : mmss(Math.ceil(rem));
+  $('#pos-bar').style.width = Math.min(100, (1 - rem / p.s) * 100) + '%';
+  $('#pos-kind').textContent = pos.paused ? 'PAUSED' : p.kind === 'hold' ? 'HOLD \u00B7 REP ' + p.rep + '/' + p.reps : p.kind === 'rest' ? 'REST' : p.kind === 'trans' ? 'SWITCH SIDES' : 'HOLD';
+  const sec = Math.ceil(rem); if (!pos.paused && sec <= 3 && sec !== pos.lastTick) { pos.lastTick = sec; beep(660, 1, 0.08); }
+}
+view.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-pos]');
+  if (b && pos && !pos.fin) { const a = b.dataset.pos; const p = pos.seq[pos.i];
+    if (a === 'pause') { if (p.kind === 'reps') return; if (pos.paused) { pos.endAt = Date.now() + pos.rem * 1000; pos.paused = false; } else { pos.rem = (pos.endAt - Date.now()) / 1000; pos.paused = true; } $('#pos-pause').textContent = pos.paused ? '\u25B6 Resume' : '\u23F8 Pause'; posTick(); }
+    else if (a === 'done' || a === 'next') posGo(pos.i + 1);
+    else if (a === 'back') posBack();
+    else if (a === 'skip') posSkipStep();
+    else if (a === 'quit') { if (confirm('Quit the posture routine? It will not be logged.')) { pos = null; unwake(); location.hash = '#/posture'; } }
+    return; }
+  const d = e.target.closest('[data-delpos]'); if (d && confirm('Delete this posture entry?')) { St.remove('mobility', d.dataset.delpos); viewPosture(); }
 });
 
 // ---------- CONDITIONING (Nov 30 2026) ----------
@@ -751,12 +908,13 @@ function applyTheme() { document.documentElement.dataset.theme = S.theme || 'aut
 function route() {
   const h = location.hash || '#/today'; const p = h.slice(2).split('/'); const k = p[0];
   document.body.classList.toggle('sess', k === 'session');
-  if (k !== 'session') { curSid = null; if (!(k === 'mob' && mob)) unwake(); }
+  if (k !== 'session') { curSid = null; if (!(k === 'mob' && mob) && !(k === 'posrun' && pos && !pos.fin)) unwake(); }
+  if (k !== 'posrun' && pos && pos.fin) pos.left = true;
   if (k !== 'mob' && mob && !mob.fin) { /* keep running in background */ }
-  $$('#nav a').forEach((a) => a.classList.toggle('on', a.dataset.tab === (k === 'mob' ? 'mobility' : k === 'sheet' ? 'plan' : k)));
+  $$('#nav a').forEach((a) => a.classList.toggle('on', a.dataset.tab === (k === 'mob' || k === 'posture' || k === 'posrun' ? 'mobility' : k === 'sheet' ? 'plan' : k)));
   window.scrollTo(0, 0);
   if (k === 'session') renderSession(p[1]);
-  else if (k === 'plan') viewPlan(); else if (k === 'mobility') viewMobility(); else if (k === 'mob') viewMobRun(p[1] === 'B' ? 'B' : 'A');
+  else if (k === 'plan') viewPlan(); else if (k === 'mobility') viewMobility(); else if (k === 'posture') viewPosture(); else if (k === 'posrun') viewPosRun(p[1] === 'short' ? 'short' : 'full'); else if (k === 'mob') viewMobRun(p[1] === 'B' ? 'B' : 'A');
   else if (k === 'cardio') viewCond();
   else if (k === 'body') viewBody(); else if (k === 'history') viewHistory(); else if (k === 'data') viewData(); else if (k === 'sheet') viewSheet(p[1], p[2]);
   else viewToday();
