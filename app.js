@@ -481,6 +481,7 @@ function viewToday() {
   else if (di.week > 12 || di.idx >= 0) h += '<div class="card">No upcoming scheduled sessions.</div>';
   const lastMob = St.live('mobility').sort((a, b) => (a.date < b.date ? 1 : -1))[0]; const nextRoutine = lastMob && lastMob.routine === 'A' ? 'B' : 'A';
   h += '<div class="card"><div class="row sp"><h3>10-min mobility</h3><span class="badge ' + (mobCount(7) >= 5 ? 'g' : '') + '">' + mobCount(7) + ' / 5-7 this week</span></div><div class="small mut">Suggested today: Mobility ' + nextRoutine + (todaySched ? ' \u00B7 on lift days it works as your warm-up' : '') + '</div><div class="grid2" style="margin-top:8px"><a class="btn pri" href="#/mob/' + nextRoutine + '">Start ' + nextRoutine + '</a><a class="btn" href="#/mob/' + (nextRoutine === 'A' ? 'B' : 'A') + '">Start ' + (nextRoutine === 'A' ? 'B' : 'A') + '</a></div><a class="btn block" style="margin-top:8px" href="#/posture">' + (postureToday().length ? '\u2713 ' : '') + 'Living Room Posture (Full / Short)</a></div>';
+  h += yogaTodayCardHTML();
   h += condCardHTML(di, todaySched);
   const wkStart = di.idx >= 0 && di.week <= 12 ? ymd(new Date(parseYmd(S.startDate).getTime() + (di.week - 1) * 7 * 864e5)) : null;
   if (wkStart && !St.live('bodycomp').some((b) => b.date >= wkStart)) h += '<div class="card"><h3>Weekly weigh-in</h3><div class="small mut">Same morning each week, after the bathroom, before food/water.</div><a class="btn block" style="margin-top:8px" href="#/body">Log body comp</a></div>';
@@ -507,6 +508,7 @@ function viewMobility() {
   $('#title').textContent = 'Mobility'; const recent = St.live('mobility').sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 8);
   let h = '<div class="card"><div class="small mut">Aim for 5-7 sessions a week. Alternate A and B.</div><div class="row" style="margin-top:6px"><span class="badge ' + (mobCount(7) >= 5 ? 'g' : '') + '">' + mobCount(7) + ' in the last 7 days</span></div></div>';
   const pToday = postureToday(); h += '<div class="card pos-entry" style="border-color:var(--acc)"><div class="row sp"><h3>Living Room Posture</h3>' + (pToday.length ? '<span class="badge g">\u2713 Done today \u00B7 ' + pToday.map((m) => esc(m.routine.replace(/^Posture /, ''))).join(', ') + '</span>' : '<span class="badge">Full 18-20 min \u00B7 Short ~8 min</span>') + '</div><div class="small mut">Guided and timed: peanut ball, yoga wheel, hips, and posture strength.</div><a class="btn pri block" style="margin-top:8px" href="#/posture">Open posture routine</a></div>';
+  h += '<div class="card yoga-entry"><div class="row sp"><h3>Yoga follow-along rotation</h3><span class="badge i">Today: ' + esc(YOGA[yogaTodayKey().v].short) + '</span></div><div class="small mut">Weekly YouTube follow-alongs from Yoga With Adriene and Tom Merrick, plus extras.</div><a class="btn block" style="margin-top:8px" href="#/yoga">See yoga rotation</a></div>';
   ['A', 'B'].forEach((k) => { const r = P.MOBILITY[k]; h += '<div class="card"><h3>' + esc(r.name) + '</h3><table class="t">' + r.steps.map((s, i) => '<tr><td>' + (i + 1) + '</td><td>' + esc(s.n) + '<div class="small mut">' + esc(s.dose) + '</div></td><td class="small mut">' + mmss(s.s) + '</td></tr>').join('') + '</table><a class="btn pri block" style="margin-top:8px" href="#/mob/' + k + '">\u25B6 Start step-through (10 min)</a></div>'; });
   if (recent.length) h += '<div class="card"><h3>Recent</h3>' + recent.map((m) => '<div class="row sp small"><span>' + fmtDate(m.date) + ' \u00B7 ' + esc(postureLabel(m)) + ' \u00B7 ' + m.minutes + ' min</span><button class="sm bad" data-delmob="' + m.id + '">\u00D7</button></div>').join('') + '</div>';
   view.innerHTML = h;
@@ -542,6 +544,61 @@ view.addEventListener('click', (e) => {
 });
 
 
+// ---------- YOGA FOLLOW-ALONG ROTATION (Dec 14 2026) ----------
+const YOGA = {
+  nsu: { short: 'Neck, Shoulders, Upper Back', title: 'Yoga For Neck, Shoulders, Upper Back | 10-Minute Yoga Quickie', ch: 'Yoga With Adriene', len: '10:38', id: 'X3-gKPNyrTA' },
+  text: { short: 'Text Neck', title: 'Yoga For Text Neck', ch: 'Yoga With Adriene', len: '28:46', id: 'JUP_YdYyfQw' },
+  hips: { short: 'Hips & Lower Back Release', title: 'Yoga For Hips & Lower Back Release', ch: 'Yoga With Adriene', len: '23:20', id: 'Ho9em79_0qg' },
+  morning: { short: 'Morning Mobility Yoga', title: 'Morning Mobility Yoga | Wake Up and Stretch!', ch: 'Yoga With Adriene', len: '22:21', id: '2IcWJobNDck' },
+  flex: { short: 'Full Body Flexibility V4', title: '30 Minute Full Body Flexibility Routine V4! (FOLLOW ALONG)', ch: 'Tom Merrick', len: '33:01', id: 'CmCysOVh5gA' },
+  x_neck: { short: 'Upper Back and Neck Mobility', title: 'Upper Back and Neck Mobility | 13-Minute Yoga Practice', ch: 'Yoga With Adriene', len: '13:13', id: 'mgpjd4JMSZg' },
+  x_posture: { short: 'Yoga for Better Posture', title: 'Yoga for Better Posture | Chest, Shoulders & Upper Back', ch: 'Yoga With Adriene', len: '25:13', id: 'eQeNhnAHXP4' },
+};
+const YOGA_ROTATION = [
+  { days: [1, 3, 5], label: 'Mon, Wed, Fri (lift days)', v: 'nsu', note: 'After the workout or in the evening' },
+  { days: [2], label: 'Tue', v: 'text', note: '' },
+  { days: [4], label: 'Thu', v: 'hips', note: '' },
+  { days: [6], label: 'Sat', v: 'flex', note: '' },
+  { days: [0], label: 'Sun', v: 'morning', note: 'Or rest' },
+];
+const YOGA_EXTRAS = ['x_neck', 'x_posture'];
+const yogaUrl = (v) => 'https://www.youtube.com/watch?v=' + YOGA[v].id;
+const isYoga = (m) => /^Yoga: /.test(m.routine || '');
+function yogaTodayKey(d) { const dow = (d || new Date()).getDay(); return YOGA_ROTATION.find((r) => r.days.indexOf(dow) >= 0); }
+function yogaDoneToday(short) { return St.live('mobility').some((m) => m.date === todayStr() && m.routine === 'Yoga: ' + short); }
+function yogaRowHTML(v, opts) {
+  const y = YOGA[v]; const done = yogaDoneToday(y.short); opts = opts || {};
+  return '<div class="yoga-row" data-yoga="' + v + '"><div class="row sp"><b>' + esc(y.title) + '</b>' + (done ? '<span class="badge g">\u2713 Done today</span>' : '') + '</div>' +
+    '<div class="small mut">' + esc(y.ch) + ' \u00B7 ' + esc(y.len) + (opts.when ? ' \u00B7 ' + esc(opts.when) : '') + '</div>' +
+    '<div class="grid2" style="margin-top:8px"><a class="btn pri" href="' + yogaUrl(v) + '" target="_blank" rel="noopener noreferrer">\u25B6 Open on YouTube</a>' +
+    '<button data-yogadone="' + v + '"' + (done ? ' disabled' : '') + '>' + (done ? '\u2713 Done' : 'Mark done') + '</button></div></div>';
+}
+function yogaTodayCardHTML() {
+  const r = yogaTodayKey(); const y = YOGA[r.v];
+  const when = r.days.length === 3 ? 'After your workout or in the evening' : r.note;
+  return '<div class="card yoga-today" style="border-color:var(--info)"><div class="row sp"><h3>Today\u2019s yoga</h3><span class="badge i">' + esc(r.label.split(' (')[0]) + '</span></div>' +
+    yogaRowHTML(r.v, { when }) +
+    '<div class="small mut" style="margin-top:8px">Easy night? Swap in the <a href="#/posture">Living Room Posture</a> routine. <a href="#/yoga">See the full rotation</a></div></div>';
+}
+function viewYoga() {
+  $('#title').textContent = 'Yoga Rotation'; const today = yogaTodayKey();
+  let h = '<div class="card"><h3>Weekly follow-along rotation</h3><div class="small mut">Follow along on YouTube. On easy nights, swap in the <a href="#/posture">Living Room Posture</a> routine.</div></div>';
+  YOGA_ROTATION.forEach((r) => { h += '<div class="card' + (r === today ? ' yoga-cur' : '') + '"><div class="row sp"><h3>' + esc(r.label) + '</h3>' + (r === today ? '<span class="badge i">Today</span>' : '') + '</div>' +
+    (r.note ? '<div class="small mut">' + esc(r.note) + '</div>' : '') + yogaRowHTML(r.v) + '</div>'; });
+  h += '<div class="card"><h3>Extras</h3>' + YOGA_EXTRAS.map((v) => yogaRowHTML(v)).join('') + '</div>';
+  const recent = St.live('mobility').filter(isYoga).sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 6);
+  if (recent.length) h += '<div class="card"><h3>Recent yoga</h3>' + recent.map((m) => '<div class="row sp small"><span>' + fmtDate(m.date) + ' \u00B7 ' + esc(m.routine) + '</span><button class="sm bad" data-delyoga="' + m.id + '">\u00D7</button></div>').join('') + '</div>';
+  h += '<a class="btn block" href="#/mobility">\u2039 Back to Mobility</a>';
+  view.innerHTML = h;
+}
+view.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-yogadone]');
+  if (b) { const y = YOGA[b.dataset.yogadone]; if (!y || yogaDoneToday(y.short)) return;
+    St.add('mobility', { type: 'mobility', date: todayStr(), routine: 'Yoga: ' + y.short, minutes: Math.round(parseInt(y.len, 10) + (parseInt(y.len.split(':')[1], 10) >= 30 ? 1 : 0)), stepsDone: 1 });
+    route(); toast('Logged Yoga: ' + y.short); return; }
+  const d = e.target.closest('[data-delyoga]'); if (d && confirm('Delete this yoga entry?')) { St.remove('mobility', d.dataset.delyoga); viewYoga(); }
+});
+
 // ---------- LIVING ROOM POSTURE (Dec 14 2026) ----------
 const POSTURE = {
   full: { label: 'Full', mins: '18-20 min', steps: [
@@ -566,7 +623,7 @@ const POSTURE = {
 };
 const POSTURE_NOTE = 'Do the Full routine 3-4 evenings a week and the Short one on the other days. On lift days, the release and mobility parts alone are fine if you are tired.';
 const isPosture = (m) => /^Posture/.test(m.routine || '');
-function postureLabel(m) { return isPosture(m) ? m.routine.replace(/^Posture /, 'Living Room Posture \u00B7 ') : 'Mobility ' + m.routine; }
+function postureLabel(m) { return isPosture(m) ? m.routine.replace(/^Posture /, 'Living Room Posture \u00B7 ') : isYoga(m) ? m.routine : 'Mobility ' + m.routine; }
 function postureToday() { return St.live('mobility').filter((m) => isPosture(m) && m.date === todayStr()); }
 function buildPostureSeq(mode) {
   const steps = POSTURE[mode].steps, seq = []; const SIDES = ['Left side', 'Right side'];
@@ -911,10 +968,10 @@ function route() {
   if (k !== 'session') { curSid = null; if (!(k === 'mob' && mob) && !(k === 'posrun' && pos && !pos.fin)) unwake(); }
   if (k !== 'posrun' && pos && pos.fin) pos.left = true;
   if (k !== 'mob' && mob && !mob.fin) { /* keep running in background */ }
-  $$('#nav a').forEach((a) => a.classList.toggle('on', a.dataset.tab === (k === 'mob' || k === 'posture' || k === 'posrun' ? 'mobility' : k === 'sheet' ? 'plan' : k)));
+  $$('#nav a').forEach((a) => a.classList.toggle('on', a.dataset.tab === (k === 'mob' || k === 'posture' || k === 'posrun' || k === 'yoga' ? 'mobility' : k === 'sheet' ? 'plan' : k)));
   window.scrollTo(0, 0);
   if (k === 'session') renderSession(p[1]);
-  else if (k === 'plan') viewPlan(); else if (k === 'mobility') viewMobility(); else if (k === 'posture') viewPosture(); else if (k === 'posrun') viewPosRun(p[1] === 'short' ? 'short' : 'full'); else if (k === 'mob') viewMobRun(p[1] === 'B' ? 'B' : 'A');
+  else if (k === 'plan') viewPlan(); else if (k === 'mobility') viewMobility(); else if (k === 'posture') viewPosture(); else if (k === 'yoga') viewYoga(); else if (k === 'posrun') viewPosRun(p[1] === 'short' ? 'short' : 'full'); else if (k === 'mob') viewMobRun(p[1] === 'B' ? 'B' : 'A');
   else if (k === 'cardio') viewCond();
   else if (k === 'body') viewBody(); else if (k === 'history') viewHistory(); else if (k === 'data') viewData(); else if (k === 'sheet') viewSheet(p[1], p[2]);
   else viewToday();

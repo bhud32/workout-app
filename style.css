@@ -80,3 +80,9 @@ table.t{width:100%;border-collapse:collapse;font-size:13px}table.t th,table.t td
 .pos-reps span{display:block;font-size:16px;font-weight:600;color:var(--mut);margin-top:4px}
 .pos-done{min-height:60px;font-size:20px}
 .segs{display:flex;gap:4px;margin:8px 0 2px}.segs i{flex:1;height:6px;border-radius:4px;background:var(--card2)}.segs i.done{background:var(--acc)}.segs i.cur{background:var(--info)}
+
+/* yoga rotation */
+.yoga-row{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.card > .yoga-row:first-of-type{border-top:0;padding-top:0}
+.yoga-cur{border-color:var(--info)}
+.yoga-today a:not(.btn),.yoga-entry a:not(.btn),.card a:not(.btn){color:var(--info)}
