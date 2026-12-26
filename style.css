@@ -86,3 +86,25 @@ table.t{width:100%;border-collapse:collapse;font-size:13px}table.t th,table.t td
 .card > .yoga-row:first-of-type{border-top:0;padding-top:0}
 .yoga-cur{border-color:var(--info)}
 .yoga-today a:not(.btn),.yoga-entry a:not(.btn),.card a:not(.btn){color:var(--info)}
+
+/* 3D form demos */
+.form3d-btn{min-height:32px;padding:3px 10px;font-size:13px;border-radius:999px;border-color:var(--info);color:var(--info);vertical-align:middle;white-space:nowrap}
+.form3d-slot:empty{display:none}
+td .form3d-btn{margin-left:4px}
+.form3d-modal{align-items:flex-end}
+.form3d-modal>.form3d-sheet{background:var(--card);border-radius:18px 18px 0 0;padding:12px 12px calc(14px + env(safe-area-inset-bottom));width:100%;max-width:720px;max-height:94vh;overflow:auto}
+.form3d-note{color:var(--warn);margin:6px 0 0}
+.form3d-stage{position:relative;margin-top:8px;height:min(46vh,400px);border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at center,#2a3040 0%,#151922 75%)}
+html[data-theme=light] .form3d-stage{background:radial-gradient(ellipse at center,#ffffff 0%,#dfe4ec 80%)}
+#form3d-canvas{width:100%;height:100%;display:block;touch-action:none}
+.form3d-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mut);pointer-events:none;text-align:center;padding:12px}
+.form3d-msg[hidden]{display:none}
+.form3d-zoom{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px}
+.form3d-zoom button{min-width:44px;min-height:44px;font-size:22px;padding:0}
+.form3d-tip{text-align:center;margin:6px 0}
+.form3d-ctl{margin:4px 0 8px}
+.chip3d.on{background:var(--acc2);color:#04130a;border-color:var(--acc2)}
+.form3d-sec{margin-top:8px}
+.form3d-sec .chips{margin-top:4px}
+.form3d-sec .chip{font-weight:500;font-size:14px}
+body.form3d-open{overflow:hidden}

@@ -1,0 +1,2071 @@
+{
+"source": "TalktoFit 3D Exercises (MIT)",
+"exercises": {
+"90-90-hip-switches": {
+"id": "90-90-hip-switches",
+"name": "90/90 Hip Switches",
+"muscles": [
+{
+"name": "Glutes",
+"share": 1.0
+},
+{
+"name": "Abductors",
+"share": 0.7
+},
+{
+"name": "Adductors",
+"share": 0.7
+},
+{
+"name": "Hip Flexors",
+"share": 0.5
+}
+],
+"mistakes": [
+{
+"id": "slouch",
+"label": "Upper back slouches",
+"region": "back"
+},
+{
+"id": "half",
+"label": "Not far enough",
+"region": "hips"
+},
+{
+"id": "tempo",
+"label": "Rushing the reps",
+"region": "torso"
+}
+]
+},
+"band-high-face-pull": {
+"id": "band-high-face-pull",
+"name": "Band High Face Pull",
+"muscles": [
+{
+"name": "Rear Delts",
+"share": 1.0
+},
+{
+"name": "Upper Back",
+"share": 0.8
+},
+{
+"name": "Traps",
+"share": 0.7
+},
+{
+"name": "Biceps",
+"share": 0.3
+}
+],
+"mistakes": [
+{
+"id": "low",
+"label": "Elbows drop",
+"region": "elbows"
+},
+{
+"id": "swing",
+"label": "Leaning back to pull",
+"region": "back"
+},
+{
+"id": "shrug",
+"label": "Shoulders creep up to the ears",
+"region": "shoulders"
+}
+]
+},
+"barbell-floor-press": {
+"id": "barbell-floor-press",
+"name": "Barbell Floor Press",
+"muscles": [
+{
+"name": "Triceps",
+"share": 1.0
+},
+{
+"name": "Chest",
+"share": 0.9
+},
+{
+"name": "Front Delts",
+"share": 0.5
+}
+],
+"mistakes": [
+{
+"id": "flare",
+"label": "Elbows flare out",
+"region": "elbows"
+},
+{
+"id": "half",
+"label": "Only half of the way down",
+"region": "chest"
+}
+]
+},
+"barbell-romanian-deadlift": {
+"id": "barbell-romanian-deadlift",
+"name": "Barbell Romanian Deadlift",
+"muscles": [
+{
+"name": "Hamstrings",
+"share": 1.0
+},
+{
+"name": "Glutes",
+"share": 0.9
+},
+{
+"name": "Lower Back",
+"share": 0.65
+},
+{
+"name": "Adductors",
+"share": 0.4
+},
+{
+"name": "Forearms",
+"share": 0.35
+},
+{
+"name": "Upper Back",
+"share": 0.3
+}
+],
+"mistakes": [
+{
+"id": "back",
+"label": "Back rounds",
+"region": "back"
+},
+{
+"id": "squat",
+"label": "Squatting instead of hinging",
+"region": "knees"
+},
+{
+"id": "over",
+"label": "Leaning back at the top",
+"region": "back"
+}
+]
+},
+"barbell-squat": {
+"id": "barbell-squat",
+"name": "Barbell Squat",
+"muscles": [
+{
+"name": "Quads",
+"share": 1.0
+},
+{
+"name": "Glutes",
+"share": 0.9
+},
+{
+"name": "Adductors",
+"share": 0.5
+},
+{
+"name": "Lower Back",
+"share": 0.4
+},
+{
+"name": "Hamstrings",
+"share": 0.35
+}
+],
+"mistakes": [
+{
+"id": "knees",
+"label": "Knees cave in",
+"region": "knees"
+},
+{
+"id": "lean",
+"label": "Chest falls forward",
+"region": "torso"
+},
+{
+"id": "half",
+"label": "Squat is too shallow",
+"region": "hips"
+}
+]
+},
+"box-jump": {
+"id": "box-jump",
+"name": "Box Jump",
+"muscles": [
+{
+"name": "Quads",
+"share": 1.0
+},
+{
+"name": "Glutes",
+"share": 0.9
+},
+{
+"name": "Calves",
+"share": 0.8
+},
+{
+"name": "Hamstrings",
+"share": 0.5
+},
+{
+"name": "Core",
+"share": 0.3
+}
+],
+"mistakes": [
+{
+"id": "knees",
+"label": "Knees cave in",
+"region": "knees"
+},
+{
+"id": "stiff",
+"label": "Landing on stiff legs",
+"region": "knees"
+},
+{
+"id": "lean",
+"label": "Chest falls forward",
+"region": "torso"
+}
+]
+},
+"broad-jump": {
+"id": "broad-jump",
+"name": "Broad Jump",
+"muscles": [
+{
+"name": "Quads",
+"share": 1.0
+},
+{
+"name": "Glutes",
+"share": 0.9
+},
+{
+"name": "Calves",
+"share": 0.8
+},
+{
+"name": "Hamstrings",
+"share": 0.5
+},
+{
+"name": "Core",
+"share": 0.3
+}
+],
+"mistakes": [
+{
+"id": "knees",
+"label": "Knees cave in",
+"region": "knees"
+},
+{
+"id": "stiff",
+"label": "Landing on stiff legs",
+"region": "knees"
+},
+{
+"id": "lean",
+"label": "Chest falls forward",
+"region": "torso"
+}
+]
+},
+"cat-camel": {
+"id": "cat-camel",
+"name": "Cat Camel",
+"muscles": [
+{
+"name": "Core",
+"share": 1.0
+},
+{
+"name": "Lower Back",
+"share": 0.8
+},
+{
+"name": "Upper Back",
+"share": 0.6
+}
+],
+"mistakes": [
+{
+"id": "half",
+"label": "Back moves only a little",
+"region": "back"
+},
+{
+"id": "tempo",
+"label": "Rushing the reps",
+"region": "torso"
+}
+]
+},
+"chin-ups": {
+"id": "chin-ups",
+"name": "Chin Ups",
+"muscles": [
+{
+"name": "Lats",
+"share": 1.0
+},
+{
+"name": "Biceps",
+"share": 0.9
+},
+{
+"name": "Upper Back",
+"share": 0.7
+},
+{
+"name": "Forearms",
+"share": 0.5
+},
+{
+"name": "Chest",
+"share": 0.2
+}
+],
+"mistakes": [
+{
+"id": "half",
+"label": "Chin stays below the bar",
+"region": "elbows"
+},
+{
+"id": "kick",
+"label": "Legs kick to help",
+"region": "hips"
+},
+{
+"id": "neck",
+"label": "Chin reaches for the bar",
+"region": "neck"
+}
+]
+},
+"cossack-squat": {
+"id": "cossack-squat",
+"name": "Cossack Squat",
+"muscles": [
+{
+"name": "Adductors",
+"share": 1.0
+},
+{
+"name": "Quads",
+"share": 0.9
+},
+{
+"name": "Glutes",
+"share": 0.85
+},
+{
+"name": "Hamstrings",
+"share": 0.35
+}
+],
+"mistakes": [
+{
+"id": "knees",
+"label": "Knees cave in",
+"region": "knees"
+},
+{
+"id": "back",
+"label": "Back rounds",
+"region": "back"
+},
+{
+"id": "half",
+"label": "Not deep enough",
+"region": "hips"
+}
+]
+},
+"dead-bug": {
+"id": "dead-bug",
+"name": "Dead Bug",
+"muscles": [
+{
+"name": "Core",
+"share": 1.0
+},
+{
+"name": "Hip Flexors",
+"share": 0.5
+},
+{
+"name": "Front Delts",
+"share": 0.2
+}
+],
+"mistakes": [
+{
+"id": "arch",
+"label": "Lower back lifts off the floor",
+"region": "back"
+},
+{
+"id": "neck",
+"label": "Chin is pulled to the chest",
+"region": "neck"
+},
+{
+"id": "tempo",
+"label": "Rushing the reps",
+"region": "torso"
+}
+]
+},
+"dead-hang": {
+"id": "dead-hang",
+"name": "Dead Hang",
+"muscles": [
+{
+"name": "Forearms",
+"share": 1.0
+},
+{
+"name": "Lats",
+"share": 0.4
+},
+{
+"name": "Upper Back",
+"share": 0.3
+}
+],
+"mistakes": [
+{
+"id": "neck",
+"label": "Head pokes forward",
+"region": "neck"
+},
+{
+"id": "knees",
+"label": "Knees pull up",
+"region": "hips"
+}
+]
+},
+"dumbbell-hammer-curl": {
+"id": "dumbbell-hammer-curl",
+"name": "Dumbbell Hammer Curl",
+"muscles": [
+{
+"name": "Biceps",
+"share": 0.9
+},
+{
+"name": "Forearms",
+"share": 0.8
+}
+],
+"mistakes": [
+{
+"id": "swing",
+"label": "Body swings to help",
+"region": "back"
+},
+{
+"id": "drift",
+"label": "Elbows drift forward",
+"region": "elbows"
+},
+{
+"id": "wrists",
+"label": "Wrists bend back",
+"region": "wrists"
+}
+]
+},
+"dumbbell-single-arm-row": {
+"id": "dumbbell-single-arm-row",
+"name": "Dumbbell Single Arm Row",
+"muscles": [
+{
+"name": "Upper Back",
+"share": 1.0
+},
+{
+"name": "Lats",
+"share": 0.9
+},
+{
+"name": "Rear Delts",
+"share": 0.6
+},
+{
+"name": "Biceps",
+"share": 0.6
+},
+{
+"name": "Traps",
+"share": 0.5
+},
+{
+"name": "Lower Back",
+"share": 0.4
+}
+],
+"mistakes": [
+{
+"id": "back",
+"label": "Back rounds",
+"region": "back"
+},
+{
+"id": "swing",
+"label": "Body jerks up",
+"region": "back"
+},
+{
+"id": "half",
+"label": "Elbows stop too early",
+"region": "elbows"
+}
+]
+},
+"dumbbell-step-up-high": {
+"id": "dumbbell-step-up-high",
+"name": "Dumbbell Step-Up High",
+"muscles": [
+{
+"name": "Quads",
+"share": 1.0
+},
+{
+"name": "Glutes",
+"share": 0.9
+},
+{
+"name": "Hamstrings",
+"share": 0.45
+},
+{
+"name": "Adductors",
+"share": 0.4
+},
+{
+"name": "Calves",
+"share": 0.3
+}
+],
+"mistakes": [
+{
+"id": "knees",
+"label": "Knees cave in",
+"region": "knees"
+},
+{
+"id": "lean",
+"label": "Leaning over to push off",
+"region": "torso"
+},
+{
+"id": "slouch",
+"label": "Upper back slouches",
+"region": "back"
+}
+]
+},
+"dumbbell-suitcase-carry": {
+"id": "dumbbell-suitcase-carry",
+"name": "Dumbbell Suitcase Carry",
+"muscles": [
+{
+"name": "Obliques",
+"share": 1.0
+},
+{
+"name": "Forearms",
+"share": 0.9
+},
+{
+"name": "Core",
+"share": 0.8
+},
+{
+"name": "Traps",
+"share": 0.5
+}
+],
+"mistakes": [
+{
+"id": "side",
+"label": "Body tips to one side",
+"region": "torso"
+},
+{
+"id": "slouch",
+"label": "Upper back slouches",
+"region": "back"
+},
+{
+"id": "shrug",
+"label": "Shoulders creep up to the ears",
+"region": "shoulders"
+}
+]
+},
+"elbow-side-plank": {
+"id": "elbow-side-plank",
+"name": "Elbow Side Plank",
+"muscles": [
+{
+"name": "Obliques",
+"share": 1.0
+},
+{
+"name": "Core",
+"share": 0.9
+},
+{
+"name": "Glutes",
+"share": 0.4
+},
+{
+"name": "Abductors",
+"share": 0.5
+}
+],
+"mistakes": [
+{
+"id": "sag",
+"label": "Hips drop",
+"region": "hips"
+},
+{
+"id": "roll",
+"label": "Chest rolls forward",
+"region": "torso"
+},
+{
+"id": "neck",
+"label": "Head drops forward",
+"region": "neck"
+}
+]
+},
+"glute-bridge": {
+"id": "glute-bridge",
+"name": "Glute Bridge",
+"muscles": [
+{
+"name": "Glutes",
+"share": 1.0
+},
+{
+"name": "Hamstrings",
+"share": 0.7
+},
+{
+"name": "Quads",
+"share": 0.3
+},
+{
+"name": "Core",
+"share": 0.3
+}
+],
+"mistakes": [
+{
+"id": "half",
+"label": "Hips stop too low",
+"region": "hips"
+},
+{
+"id": "arch",
+"label": "Lower back arches",
+"region": "back"
+},
+{
+"id": "tempo",
+"label": "Rushing the reps",
+"region": "torso"
+}
+]
+},
+"goblet-squat-prying-hold": {
+"id": "goblet-squat-prying-hold",
+"name": "Goblet Squat Prying Hold",
+"muscles": [
+{
+"name": "Adductors",
+"share": 1.0
+},
+{
+"name": "Glutes",
+"share": 0.8
+},
+{
+"name": "Quads",
+"share": 0.7
+},
+{
+"name": "Hip Flexors",
+"share": 0.4
+}
+],
+"mistakes": [
+{
+"id": "knees",
+"label": "Knees cave in",
+"region": "knees"
+},
+{
+"id": "heels",
+"label": "Heels come off the floor",
+"region": "feet"
+},
+{
+"id": "back",
+"label": "Back rounds",
+"region": "back"
+}
+]
+},
+"half-kneeling-hip-flexor-rock": {
+"id": "half-kneeling-hip-flexor-rock",
+"name": "Half Kneeling Hip Flexor Rock",
+"muscles": [
+{
+"name": "Hip Flexors",
+"share": 1.0
+},
+{
+"name": "Quads",
+"share": 0.7
+},
+{
+"name": "Glutes",
+"share": 0.4
+}
+],
+"mistakes": [
+{
+"id": "slouch",
+"label": "Upper back slouches",
+"region": "back"
+},
+{
+"id": "half",
+"label": "Not far enough",
+"region": "hips"
+},
+{
+"id": "tempo",
+"label": "Rushing the reps",
+"region": "torso"
+}
+]
+},
+"hanging-knee-raises": {
+"id": "hanging-knee-raises",
+"name": "Hanging Knee Raises",
+"muscles": [
+{
+"name": "Core",
+"share": 1.0
+},
+{
+"name": "Hip Flexors",
+"share": 0.8
+},
+{
+"name": "Forearms",
+"share": 0.3
+}
+],
+"mistakes": [
+{
+"id": "half",
+"label": "Legs lift only a little",
+"region": "hips"
+},
+{
+"id": "swing",
+"label": "Body swings",
+"region": "torso"
+}
+]
+},
+"hollow-body-hold": {
+"id": "hollow-body-hold",
+"name": "Hollow Body Hold",
+"muscles": [
+{
+"name": "Core",
+"share": 1.0
+},
+{
+"name": "Hip Flexors",
+"share": 0.4
+},
+{
+"name": "Obliques",
+"share": 0.4
+},
+{
+"name": "Hip Flexors",
+"share": 0.6
+}
+],
+"mistakes": [
+{
+"id": "arch",
+"label": "Lower back lifts off the floor",
+"region": "back"
+},
+{
+"id": "neck",
+"label": "Chin is pulled to the chest",
+"region": "neck"
+},
+{
+"id": "tempo",
+"label": "Rushing the reps",
+"region": "torso"
+}
+]
+},
+"inverted-row": {
+"id": "inverted-row",
+"name": "Inverted Row",
+"muscles": [
+{
+"name": "Upper Back",
+"share": 1.0
+},
+{
+"name": "Lats",
+"share": 0.8
+},
+{
+"name": "Rear Delts",
+"share": 0.7
+},
+{
+"name": "Biceps",
+"share": 0.6
+},
+{
+"name": "Core",
+"share": 0.4
+}
+],
+"mistakes": [
+{
+"id": "sag",
+"label": "Hips sag",
+"region": "hips"
+},
+{
+"id": "half",
+"label": "Chest stays far from the bar",
+"region": "chest"
+},
+{
+"id": "neck",
+"label": "Head drops forward",
+"region": "neck"
+}
+]
+},
+"jump-squats": {
+"id": "jump-squats",
+"name": "Jump Squats",
+"muscles": [
+{
+"name": "Quads",
+"share": 1.0
+},
+{
+"name": "Glutes",
+"share": 0.9
+},
+{
+"name": "Calves",
+"share": 0.8
+},
+{
+"name": "Hamstrings",
+"share": 0.5
+},
+{
+"name": "Core",
+"share": 0.3
+}
+],
+"mistakes": [
+{
+"id": "knees",
+"label": "Knees cave in",
+"region": "knees"
+},
+{
+"id": "stiff",
+"label": "Landing on stiff legs",
+"region": "knees"
+},
+{
+"id": "lean",
+"label": "Chest falls forward",
+"region": "torso"
+}
+]
+},
+"kettlebell-goblet-squat": {
+"id": "kettlebell-goblet-squat",
+"name": "Kettlebell Goblet Squat",
+"muscles": [
+{
+"name": "Quads",
+"share": 1.0
+},
+{
+"name": "Glutes",
+"share": 0.85
+},
+{
+"name": "Adductors",
+"share": 0.5
+},
+{
+"name": "Core",
+"share": 0.35
+}
+],
+"mistakes": [
+{
+"id": "knees",
+"label": "Knees cave in",
+"region": "knees"
+},
+{
+"id": "heels",
+"label": "Heels come off the floor",
+"region": "feet"
+},
+{
+"id": "back",
+"label": "Back rounds",
+"region": "back"
+}
+]
+},
+"kettlebell-suitcase-carry": {
+"id": "kettlebell-suitcase-carry",
+"name": "Kettlebell Suitcase Carry",
+"muscles": [
+{
+"name": "Obliques",
+"share": 1.0
+},
+{
+"name": "Forearms",
+"share": 0.9
+},
+{
+"name": "Core",
+"share": 0.8
+},
+{
+"name": "Traps",
+"share": 0.5
+}
+],
+"mistakes": [
+{
+"id": "side",
+"label": "Body tips to one side",
+"region": "torso"
+},
+{
+"id": "slouch",
+"label": "Upper back slouches",
+"region": "back"
+},
+{
+"id": "shrug",
+"label": "Shoulders creep up to the ears",
+"region": "shoulders"
+}
+]
+},
+"kettlebell-swing": {
+"id": "kettlebell-swing",
+"name": "Kettlebell Swing",
+"muscles": [
+{
+"name": "Glutes",
+"share": 1.0
+},
+{
+"name": "Hamstrings",
+"share": 0.95
+},
+{
+"name": "Lower Back",
+"share": 0.6
+},
+{
+"name": "Core",
+"share": 0.5
+},
+{
+"name": "Front Delts",
+"share": 0.4
+},
+{
+"name": "Forearms",
+"share": 0.4
+}
+],
+"mistakes": [
+{
+"id": "back",
+"label": "Back rounds",
+"region": "back"
+},
+{
+"id": "squat",
+"label": "Squatting instead of hinging",
+"region": "knees"
+},
+{
+"id": "neck",
+"label": "Head is thrown back",
+"region": "neck"
+}
+]
+},
+"medicine-ball-throw": {
+"id": "medicine-ball-throw",
+"name": "Medicine Ball Throw",
+"muscles": [
+{
+"name": "Chest",
+"share": 1.0
+},
+{
+"name": "Triceps",
+"share": 0.7
+},
+{
+"name": "Front Delts",
+"share": 0.7
+},
+{
+"name": "Core",
+"share": 0.5
+},
+{
+"name": "Lats",
+"share": 0.4
+}
+],
+"mistakes": [
+{
+"id": "slouch",
+"label": "Upper back slouches",
+"region": "back"
+},
+{
+"id": "tempo",
+"label": "Rushing the reps",
+"region": "torso"
+}
+]
+},
+"open-book-rotation": {
+"id": "open-book-rotation",
+"name": "Open Book Rotation",
+"muscles": [
+{
+"name": "Obliques",
+"share": 1.0
+},
+{
+"name": "Upper Back",
+"share": 0.6
+},
+{
+"name": "Chest",
+"share": 0.5
+}
+],
+"mistakes": [
+{
+"id": "hips",
+"label": "Hips roll back with the chest",
+"region": "hips"
+},
+{
+"id": "half",
+"label": "Not far enough",
+"region": "torso"
+},
+{
+"id": "tempo",
+"label": "Rushing the reps",
+"region": "torso"
+}
+]
+},
+"pallof-press": {
+"id": "pallof-press",
+"name": "Pallof Press",
+"muscles": [
+{
+"name": "Obliques",
+"share": 1.0
+},
+{
+"name": "Core",
+"share": 0.9
+},
+{
+"name": "Front Delts",
+"share": 0.3
+}
+],
+"mistakes": [
+{
+"id": "twist",
+"label": "Trunk gives way to the pull",
+"region": "torso"
+},
+{
+"id": "slouch",
+"label": "Upper back slouches",
+"region": "back"
+},
+{
+"id": "half",
+"label": "Arms do not straighten",
+"region": "elbows"
+}
+]
+},
+"plyometric-push-up-test": {
+"id": "plyometric-push-up-test",
+"name": "Plyometric Push-Up Test",
+"muscles": [
+{
+"name": "Chest",
+"share": 1.0
+},
+{
+"name": "Triceps",
+"share": 0.9
+},
+{
+"name": "Front Delts",
+"share": 0.8
+},
+{
+"name": "Core",
+"share": 0.5
+}
+],
+"mistakes": [
+{
+"id": "sag",
+"label": "Hips sag",
+"region": "hips"
+},
+{
+"id": "pike",
+"label": "Hips are too high",
+"region": "hips"
+},
+{
+"id": "neck",
+"label": "Head drops forward",
+"region": "neck"
+}
+]
+},
+"prone-y-t-raises": {
+"id": "prone-y-t-raises",
+"name": "Prone Y T Raises",
+"muscles": [
+{
+"name": "Traps",
+"share": 1.0
+},
+{
+"name": "Rear Delts",
+"share": 0.9
+},
+{
+"name": "Upper Back",
+"share": 0.8
+}
+],
+"mistakes": [
+{
+"id": "bent",
+"label": "Elbows bend into a row",
+"region": "elbows"
+},
+{
+"id": "neck",
+"label": "Head is thrown back",
+"region": "neck"
+},
+{
+"id": "shrug",
+"label": "Shoulders creep up to the ears",
+"region": "shoulders"
+}
+]
+},
+"pull-ups": {
+"id": "pull-ups",
+"name": "Pull Ups",
+"muscles": [
+{
+"name": "Lats",
+"share": 1.0
+},
+{
+"name": "Upper Back",
+"share": 0.8
+},
+{
+"name": "Biceps",
+"share": 0.7
+},
+{
+"name": "Rear Delts",
+"share": 0.4
+},
+{
+"name": "Forearms",
+"share": 0.5
+},
+{
+"name": "Traps",
+"share": 0.3
+}
+],
+"mistakes": [
+{
+"id": "half",
+"label": "Chin stays below the bar",
+"region": "elbows"
+},
+{
+"id": "kick",
+"label": "Legs kick to help",
+"region": "hips"
+},
+{
+"id": "neck",
+"label": "Chin reaches for the bar",
+"region": "neck"
+}
+]
+},
+"push-up-plus": {
+"id": "push-up-plus",
+"name": "Push-Up Plus",
+"muscles": [
+{
+"name": "Front Delts",
+"share": 0.7
+},
+{
+"name": "Chest",
+"share": 0.6
+},
+{
+"name": "Core",
+"share": 0.4
+},
+{
+"name": "Upper Back",
+"share": 0.5
+}
+],
+"mistakes": [
+{
+"id": "sag",
+"label": "Hips sag",
+"region": "hips"
+},
+{
+"id": "pike",
+"label": "Hips are too high",
+"region": "hips"
+},
+{
+"id": "neck",
+"label": "Head drops forward",
+"region": "neck"
+}
+]
+},
+"quadruped-thoracic-rotation": {
+"id": "quadruped-thoracic-rotation",
+"name": "Quadruped Thoracic Rotation",
+"muscles": [
+{
+"name": "Obliques",
+"share": 1.0
+},
+{
+"name": "Upper Back",
+"share": 0.8
+},
+{
+"name": "Rear Delts",
+"share": 0.4
+}
+],
+"mistakes": [
+{
+"id": "slouch",
+"label": "Upper back slouches",
+"region": "back"
+},
+{
+"id": "half",
+"label": "Not far enough",
+"region": "torso"
+},
+{
+"id": "tempo",
+"label": "Rushing the reps",
+"region": "torso"
+}
+]
+},
+"rowing-intervals": {
+"id": "rowing-intervals",
+"name": "Rowing Intervals",
+"muscles": [
+{
+"name": "Quads",
+"share": 1.0
+},
+{
+"name": "Upper Back",
+"share": 0.9
+},
+{
+"name": "Lats",
+"share": 0.8
+},
+{
+"name": "Hamstrings",
+"share": 0.7
+},
+{
+"name": "Glutes",
+"share": 0.7
+},
+{
+"name": "Biceps",
+"share": 0.5
+},
+{
+"name": "Lower Back",
+"share": 0.5
+},
+{
+"name": "Core",
+"share": 0.4
+}
+],
+"mistakes": [
+{
+"id": "slouch",
+"label": "Upper back slouches",
+"region": "back"
+},
+{
+"id": "over",
+"label": "Leaning too far back",
+"region": "back"
+}
+]
+},
+"rowing-sprint": {
+"id": "rowing-sprint",
+"name": "Rowing Sprint",
+"muscles": [
+{
+"name": "Quads",
+"share": 1.0
+},
+{
+"name": "Upper Back",
+"share": 0.9
+},
+{
+"name": "Lats",
+"share": 0.8
+},
+{
+"name": "Hamstrings",
+"share": 0.7
+},
+{
+"name": "Glutes",
+"share": 0.7
+},
+{
+"name": "Biceps",
+"share": 0.5
+},
+{
+"name": "Lower Back",
+"share": 0.5
+},
+{
+"name": "Core",
+"share": 0.4
+}
+],
+"mistakes": [
+{
+"id": "slouch",
+"label": "Upper back slouches",
+"region": "back"
+},
+{
+"id": "over",
+"label": "Leaning too far back",
+"region": "back"
+}
+]
+},
+"seated-chin-tuck-neck-retraction": {
+"id": "seated-chin-tuck-neck-retraction",
+"name": "Seated Chin Tuck Neck Retraction",
+"muscles": [
+{
+"name": "Neck",
+"share": 1.0
+},
+{
+"name": "Upper Back",
+"share": 0.4
+}
+],
+"mistakes": [
+{
+"id": "shrug",
+"label": "Shoulders lift",
+"region": "shoulders"
+},
+{
+"id": "slouch",
+"label": "Upper back slouches",
+"region": "back"
+},
+{
+"id": "tempo",
+"label": "Rushing the reps",
+"region": "torso"
+}
+]
+},
+"single-arm-dumbbell-overhead-press": {
+"id": "single-arm-dumbbell-overhead-press",
+"name": "Single-Arm Dumbbell Overhead Press",
+"muscles": [
+{
+"name": "Front Delts",
+"share": 1.0
+},
+{
+"name": "Side Delts",
+"share": 0.7
+},
+{
+"name": "Triceps",
+"share": 0.7
+},
+{
+"name": "Traps",
+"share": 0.3
+},
+{
+"name": "Obliques",
+"share": 0.3
+}
+],
+"mistakes": [
+{
+"id": "arch",
+"label": "Lower back arches",
+"region": "back"
+},
+{
+"id": "half",
+"label": "Arms stop short",
+"region": "elbows"
+},
+{
+"id": "tempo",
+"label": "Rushing the reps",
+"region": "torso"
+}
+]
+},
+"single-leg-dumbbell-romanian-deadlift": {
+"id": "single-leg-dumbbell-romanian-deadlift",
+"name": "Single-Leg Dumbbell Romanian Deadlift",
+"muscles": [
+{
+"name": "Hamstrings",
+"share": 1.0
+},
+{
+"name": "Glutes",
+"share": 0.9
+},
+{
+"name": "Lower Back",
+"share": 0.65
+},
+{
+"name": "Adductors",
+"share": 0.4
+},
+{
+"name": "Forearms",
+"share": 0.35
+},
+{
+"name": "Upper Back",
+"share": 0.3
+},
+{
+"name": "Abductors",
+"share": 0.4
+}
+],
+"mistakes": [
+{
+"id": "back",
+"label": "Back rounds",
+"region": "back"
+},
+{
+"id": "squat",
+"label": "Squatting instead of hinging",
+"region": "knees"
+},
+{
+"id": "over",
+"label": "Leaning back at the top",
+"region": "back"
+}
+]
+},
+"steady-state-rowing-machine": {
+"id": "steady-state-rowing-machine",
+"name": "Steady-State Rowing Machine",
+"muscles": [
+{
+"name": "Quads",
+"share": 1.0
+},
+{
+"name": "Upper Back",
+"share": 0.9
+},
+{
+"name": "Lats",
+"share": 0.8
+},
+{
+"name": "Hamstrings",
+"share": 0.7
+},
+{
+"name": "Glutes",
+"share": 0.7
+},
+{
+"name": "Biceps",
+"share": 0.5
+},
+{
+"name": "Lower Back",
+"share": 0.5
+},
+{
+"name": "Core",
+"share": 0.4
+}
+],
+"mistakes": [
+{
+"id": "slouch",
+"label": "Upper back slouches",
+"region": "back"
+},
+{
+"id": "over",
+"label": "Leaning too far back",
+"region": "back"
+}
+]
+},
+"supermans": {
+"id": "supermans",
+"name": "Supermans",
+"muscles": [
+{
+"name": "Lower Back",
+"share": 1.0
+},
+{
+"name": "Glutes",
+"share": 0.8
+},
+{
+"name": "Upper Back",
+"share": 0.5
+},
+{
+"name": "Hamstrings",
+"share": 0.4
+},
+{
+"name": "Rear Delts",
+"share": 0.4
+}
+],
+"mistakes": [
+{
+"id": "over",
+"label": "Going up too far",
+"region": "back"
+},
+{
+"id": "neck",
+"label": "Head is thrown back",
+"region": "neck"
+},
+{
+"id": "tempo",
+"label": "Rushing the reps",
+"region": "torso"
+}
+]
+},
+"trap-bar-deadlift": {
+"id": "trap-bar-deadlift",
+"name": "Trap Bar Deadlift",
+"muscles": [
+{
+"name": "Quads",
+"share": 1.0
+},
+{
+"name": "Glutes",
+"share": 0.95
+},
+{
+"name": "Hamstrings",
+"share": 0.6
+},
+{
+"name": "Traps",
+"share": 0.5
+},
+{
+"name": "Lower Back",
+"share": 0.5
+},
+{
+"name": "Forearms",
+"share": 0.4
+}
+],
+"mistakes": [
+{
+"id": "back",
+"label": "Back rounds",
+"region": "back"
+},
+{
+"id": "squat",
+"label": "Hips start too low",
+"region": "hips"
+},
+{
+"id": "over",
+"label": "Leaning back at the top",
+"region": "back"
+}
+]
+},
+"weighted-pull-ups": {
+"id": "weighted-pull-ups",
+"name": "Weighted Pull Ups",
+"muscles": [
+{
+"name": "Lats",
+"share": 1.0
+},
+{
+"name": "Upper Back",
+"share": 0.8
+},
+{
+"name": "Biceps",
+"share": 0.7
+},
+{
+"name": "Rear Delts",
+"share": 0.4
+},
+{
+"name": "Forearms",
+"share": 0.5
+},
+{
+"name": "Traps",
+"share": 0.3
+}
+],
+"mistakes": [
+{
+"id": "half",
+"label": "Chin stays below the bar",
+"region": "elbows"
+},
+{
+"id": "neck",
+"label": "Chin reaches for the bar",
+"region": "neck"
+},
+{
+"id": "tempo",
+"label": "Rushing the reps",
+"region": "torso"
+}
+]
+}
+},
+"strength": {
+"tb_ramp": {
+"id": "trap-bar-deadlift",
+"note": ""
+},
+"tb": {
+"id": "trap-bar-deadlift",
+"note": ""
+},
+"contrast": {
+"id": "trap-bar-deadlift",
+"note": "Shows the trap bar deadlift; the contrast set is the same lift done heavy-ish before a jump."
+},
+"pu": {
+"id": "pull-ups",
+"note": "Shows a pull-up; chin-ups, negatives and assisted reps use the same path."
+},
+"wpu": {
+"id": "weighted-pull-ups",
+"note": ""
+},
+"gob": {
+"id": "kettlebell-goblet-squat",
+"note": "Close variant: the demo is a goblet squat to the floor, not to a 12\" box."
+},
+"carry": {
+"id": "kettlebell-suitcase-carry",
+"note": ""
+},
+"carry2": {
+"id": "kettlebell-suitcase-carry",
+"note": ""
+},
+"carry3": {
+"id": "dumbbell-suitcase-carry",
+"note": ""
+},
+"sp": {
+"id": "elbow-side-plank",
+"note": ""
+},
+"sp2": {
+"id": "elbow-side-plank",
+"note": ""
+},
+"sp3": {
+"id": "elbow-side-plank",
+"note": ""
+},
+"bsq": {
+"id": "barbell-squat",
+"note": ""
+},
+"hkr": {
+"id": "hanging-knee-raises",
+"note": ""
+},
+"slrdl": {
+"id": "single-leg-dumbbell-romanian-deadlift",
+"note": ""
+},
+"rdl": {
+"id": "barbell-romanian-deadlift",
+"note": "Shows the barbell RDL; the single-leg DB version is a separate demo on the DB single-leg RDL."
+},
+"hang": {
+"id": "dead-hang",
+"note": ""
+},
+"fp_ramp": {
+"id": "barbell-floor-press",
+"note": ""
+},
+"fp": {
+"id": "barbell-floor-press",
+"note": ""
+},
+"epu": {
+"id": "plyometric-push-up-test",
+"note": "Close variant: shows an explosive push-up."
+},
+"row": {
+"id": "dumbbell-single-arm-row",
+"note": ""
+},
+"hkp": {
+"id": "single-arm-dumbbell-overhead-press",
+"note": "Close variant: the demo is standing, not half-kneeling."
+},
+"hkp2": {
+"id": "single-arm-dumbbell-overhead-press",
+"note": "Close variant: the demo is standing."
+},
+"hkp3": {
+"id": "single-arm-dumbbell-overhead-press",
+"note": ""
+},
+"irow": {
+"id": "inverted-row",
+"note": ""
+},
+"chin": {
+"id": "chin-ups",
+"note": ""
+},
+"wchin": {
+"id": "chin-ups",
+"note": "Close variant: the demo is an unweighted chin-up."
+},
+"vpp": {
+"id": "push-up-plus",
+"note": ""
+},
+"vpp2": {
+"id": "push-up-plus",
+"note": "Shows the push-up plus; the inverted row option has its own demo on the rack inverted row."
+},
+"yt": {
+"id": "prone-y-t-raises",
+"note": ""
+},
+"face": {
+"id": "band-high-face-pull",
+"note": "Shows a band face pull; the prone Y-T-W option is close to the prone Y-T raise demo."
+},
+"db": {
+"id": "dead-bug",
+"note": ""
+},
+"ct": {
+"id": "seated-chin-tuck-neck-retraction",
+"note": "Close variant: the demo is a seated chin tuck, without the head lift."
+},
+"ct2": {
+"id": "seated-chin-tuck-neck-retraction",
+"note": "Close variant: the demo is a seated chin tuck, without the head lift."
+},
+"hollow": {
+"id": "hollow-body-hold",
+"note": ""
+},
+"arms": {
+"id": "dumbbell-hammer-curl",
+"note": "Shows the hammer curl part; the triceps extension is not shown."
+},
+"fin_b": {
+"id": "kettlebell-swing",
+"note": "Shows the KB swing part; the med-ball slam is not shown."
+},
+"bj": {
+"id": "broad-jump",
+"note": ""
+},
+"mbt": {
+"id": "medicine-ball-throw",
+"note": "Close variant: the demo is a forward chest throw, not a backward overhead throw."
+},
+"tbj": {
+"id": "jump-squats",
+"note": "Close variant: a bodyweight jump squat, not a trap bar jump."
+},
+"box": {
+"id": "box-jump",
+"note": ""
+},
+"mb": {
+"id": "medicine-ball-throw",
+"note": "Close variant: the demo is a chest throw, not a slam or scoop toss."
+},
+"mb2": {
+"id": "medicine-ball-throw",
+"note": "Close variant: the demo is a chest throw, not a rotational scoop toss."
+},
+"mb3": {
+"id": "medicine-ball-throw",
+"note": "Close variant: the demo is a chest throw."
+},
+"kb": {
+"id": "kettlebell-swing",
+"note": ""
+},
+"kb1": {
+"id": "kettlebell-swing",
+"note": "Close variant: the demo is a two-arm swing."
+},
+"su": {
+"id": "dumbbell-step-up-high",
+"note": ""
+},
+"su2": {
+"id": "dumbbell-step-up-high",
+"note": "Close variant: the demo holds dumbbells instead of a vest."
+},
+"su3": {
+"id": "dumbbell-step-up-high",
+"note": "Close variant: the demo holds dumbbells; the reverse lunge option is not shown."
+},
+"pal": {
+"id": "pallof-press",
+"note": ""
+},
+"pal2": {
+"id": "pallof-press",
+"note": ""
+},
+"rpk": {
+"id": "rowing-sprint",
+"note": ""
+},
+"ri": {
+"id": "rowing-intervals",
+"note": ""
+},
+"ri2": {
+"id": "rowing-intervals",
+"note": ""
+},
+"ri3": {
+"id": "rowing-sprint",
+"note": ""
+},
+"easy": {
+"id": "steady-state-rowing-machine",
+"note": ""
+},
+"fin_a": {
+"id": "rowing-intervals",
+"note": ""
+},
+"fin_c": {
+"id": "steady-state-rowing-machine",
+"note": ""
+}
+},
+"mobility": {
+"Supine chin tucks (head on folded towel)": {
+"id": "seated-chin-tuck-neck-retraction",
+"note": "Close variant: the demo is seated, not lying down."
+},
+"Quadruped T-spine rotation (hand behind head)": {
+"id": "quadruped-thoracic-rotation",
+"note": ""
+},
+"Prone W → Y lifts": {
+"id": "prone-y-t-raises",
+"note": "Close variant: the demo shows Y and T raises, not W."
+},
+"Dead hang (passive 15 s → 5 active scap pulls)": {
+"id": "dead-hang",
+"note": "Shows the passive hang; the active scap pulls are close to a scapular pull-up."
+},
+"Open-book or thread-the-needle": {
+"id": "open-book-rotation",
+"note": "Shows the open-book option."
+},
+"Cat-camel": {
+"id": "cat-camel",
+"note": ""
+},
+"Half-kneeling hip flexor stretch (squeeze down-side glute, tuck pelvis, reach overhead)": {
+"id": "half-kneeling-hip-flexor-rock",
+"note": ""
+},
+"90/90 hip switches → hold front-leg lean": {
+"id": "90-90-hip-switches",
+"note": ""
+},
+"Adductor rock-backs or Cossack squat to comfort": {
+"id": "cossack-squat",
+"note": "Shows the Cossack squat option."
+},
+"Goblet squat hold (20-lb med ball), elbows push knees out": {
+"id": "goblet-squat-prying-hold",
+"note": ""
+}
+},
+"posture": {
+"Cat-cow": {
+"id": "cat-camel",
+"note": ""
+},
+"90/90 hips": {
+"id": "90-90-hip-switches",
+"note": ""
+},
+"Glute bridge": {
+"id": "glute-bridge",
+"note": ""
+},
+"Superman Ys": {
+"id": "supermans",
+"note": "Close variant: the demo is a superman with arms overhead, not a Y with thumbs up."
+},
+"Chin nods": {
+"id": "seated-chin-tuck-neck-retraction",
+"note": "Close variant: the demo is a seated chin tuck, not lying down."
+}
+}
+}
